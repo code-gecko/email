@@ -1,0 +1,51 @@
+﻿<Page
+    x:Class="email.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:email"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+        <Grid>
+            <Grid.Background>
+                <ImageBrush ImageSource="https://images.pexels.com/photos/19961158/pexels-photo-19961158.jpeg" Stretch="UniformToFill"/>
+            </Grid.Background>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <CommandBar Grid.Row="0"
+                Background="{ThemeResource SystemControlBackgroundAccentBrush}"
+                Foreground="{ThemeResource SystemControlForegroundBaseHighBrush}"
+                IsSticky="True"
+                ClosedDisplayMode="Compact">
+                <AppBarButton Icon="Back" Label="Back" Click="BackButton_Click"/>
+                <AppBarButton Icon="Forward" Label="Forward" Click="ForwardButton_Click"/>
+                <AppBarButton Icon="Refresh" Label="Refresh" Click="RefreshButton_Click"/>
+                <AppBarButton Icon="Stop" Label="Stop" Click="StopButton_Click"/>
+                <AppBarSeparator/>
+
+                <AppBarButton Icon="Go" Label="Go" Click="GoButton_Click"/>
+            </CommandBar>
+
+            <NavigationView Grid.Row="1"
+                    x:Name="NavView"
+                    PaneDisplayMode="Auto"
+                    IsBackButtonVisible="Collapsed"
+                    IsSettingsVisible="False"
+                    SelectionChanged="NavView_SelectionChanged">
+                <NavigationView.MenuItems>
+                    <NavigationViewItem Content="Home" Icon="Home" Tag="home"/>
+                    <NavigationViewItem Content="Search" Icon="Find" Tag="search"/>
+                    <NavigationViewItem Content="Bookmarks" Icon="Favorite" Tag="bookmarks"/>
+                    <NavigationViewItem Content="History" Icon="Clock" Tag="history"/>
+                </NavigationView.MenuItems>
+
+                <Frame x:Name="ContentFrame"/>
+            </NavigationView>
+        </Grid>
+
+</Page>
